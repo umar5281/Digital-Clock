@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>24-Hour Formate</h1>
+        <div class="clock">
+            <span id="hours">00</span>
+            <span>:</span>
+            <span class="minutes">00</span>
+            <span>:</span>
+            <span class="seconds">00</span>
+            
+            
+        </div>
+        <h1>12-Hour Formate</h1>
+        <div class="clock">
+            <span id="hours2">00</span>
+            <span>:</span>
+            <span class="minutes">00</span>
+            <span>:</span>
+            <span class="seconds">00</span>
+            <span id="am">AM</span>
+            
+        </div>
+    </div>
+
+    <script>
+
+        let hours = document.getElementById("hours");
+        let minutes = document.querySelectorAll(".minutes");
+        let seconds = document.querySelectorAll(".seconds");
+        let am = document.getElementById("am");
+        let hours2 = document.getElementById("hours2");
+
+
+        
+
+        setInterval(()=>{
+            let currentTime = new Date();    
+            
+            let hrs = currentTime.getHours();
+            let min = currentTime.getMinutes();
+            let sec = currentTime.getSeconds();
+            
+            let hr2 = hrs % 12 || 12;
+            let change = (hrs >=12?"PM":"AM");
+
+            hours.innerHTML =  (currentTime.getHours()<10?"0":"") + currentTime.getHours();
+            minutes.forEach((mint)=>{
+                
+                mint.innerHTML = (currentTime.getMinutes()<10?"0":"") + currentTime.getMinutes() ;
+            });
+            seconds.forEach((second)=>{
+
+                second.innerHTML = (currentTime.getSeconds()<10?"0":"") + currentTime.getSeconds() ;
+            });
+            hours2.innerHTML =  (hr2 < 10?"0":"") + hr2;
+            
+            am.innerHTML = change;
+
+
+
+            
+        },1000);
+        
+        
+
+    </script>
+</body>
+</html>
